@@ -1,1 +1,751 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Teste dos 4 Temperamentos — Pilotos | Mente MX</title><meta http-equiv="refresh" content="0; url=https://muse.ai/s/teste-dos-4-temperamentos-pilotos-xnxd6vxpxz7sxmeb/Lf_bsm3EehWCsKhNW3BaQKwq6dt6N_7TvunDNyxoqS4"></head><body><p>Abrindo o teste…</p></body></html>
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Teste dos 4 Temperamentos — Pilotos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#f5f4f2; --card:#ffffff; --ink:#141414; --muted:#5c5a57;
+        --line:#e3e0da; --brand:#f96302; --brand-ink:#141414;
+        --sang:#f96302; --cole:#d92b3a; --mela:#5b54c7; --fleu:#0e8a7b;
+        --sang-bg:#ffecdd; --cole-bg:#fde3e6; --mela-bg:#e6e4fb; --fleu-bg:#dcf2ee;
+        --wa:#178a43; --shadow:0 14px 36px rgba(20,20,20,.10);
+        --checker-a:#141414; --checker-b:#ffffff;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0d0d0d; --card:#1a1a1a; --ink:#f5f4f2; --muted:#b3b0ab;
+          --line:#333230; --brand:#ff7a1f;
+          --sang:#ff7a1f; --cole:#ff5c6c; --mela:#a49dff; --fleu:#3ec9b6;
+          --sang-bg:#3a2412; --cole-bg:#3a1c20; --mela-bg:#27244a; --fleu-bg:#12332e;
+          --shadow:0 14px 36px rgba(0,0,0,.45);
+          --checker-a:#f5f4f2; --checker-b:#141414;
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0; background:var(--bg); color:var(--ink);
+        font-family:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+        padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+      }
+      button,input{font:inherit}
+      button{min-height:44px;cursor:pointer}
+      .wrap{max-width:720px;margin:0 auto;padding:16px 16px 48px}
+      .checker{
+        height:14px;border-radius:4px;margin-bottom:14px;
+        background:repeating-conic-gradient(var(--checker-a) 0% 25%, var(--checker-b) 0% 50%) 0 0/28px 28px;
+        border:1px solid var(--line);
+      }
+
+      /* ---------- início (compacto: botão visível sem rolar) ---------- */
+      .hero{
+        background:var(--card);border:1px solid var(--line);
+        border-radius:22px;padding:20px 20px 16px;box-shadow:var(--shadow);
+      }
+      .kicker{
+        font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+        font-size:.78rem;color:var(--brand);margin:0 0 6px;
+      }
+      .kicker span{color:var(--muted);letter-spacing:.04em;text-transform:none}
+      h1{
+        font-family:"Barlow Condensed",system-ui,sans-serif;font-weight:800;
+        font-size:clamp(2.1rem,8vw,3.2rem);line-height:.98;margin:0 0 8px;
+        text-transform:uppercase;letter-spacing:.01em;
+      }
+      h1 em{font-style:normal;color:var(--brand)}
+      .lead{font-size:1.04rem;line-height:1.45;color:var(--muted);margin:0;font-weight:600;max-width:54ch}
+      .lead strong{color:var(--ink)}
+      .chips{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 2px}
+      .chip{
+        display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:.9rem;
+        padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);
+      }
+      .chip i{width:11px;height:11px;border-radius:50%;flex:none}
+      .chip small{color:var(--muted);font-weight:700}
+
+      .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow);margin-top:14px}
+      .card h2{font-family:"Barlow Condensed",system-ui,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.02em;font-size:1.55rem;margin:0 0 4px}
+      .card .sub{color:var(--muted);font-weight:600;line-height:1.45;margin:0 0 14px}
+      .fields{display:grid;grid-template-columns:1fr 120px;gap:12px}
+      @media (max-width:480px){.fields{grid-template-columns:1fr 104px}}
+      label{display:block;font-weight:800;font-size:.92rem;margin-bottom:6px}
+      input{
+        width:100%;min-height:52px;border:2px solid var(--line);border-radius:14px;
+        padding:12px 14px;background:var(--bg);color:var(--ink);font-weight:700;font-size:1.05rem;outline:none;
+      }
+      input:focus{border-color:var(--brand)}
+      input.erro{border-color:var(--cole)}
+      .aviso{display:none;color:var(--cole);font-weight:800;margin:12px 2px 0;line-height:1.4}
+      .aviso.on{display:block}
+      #form-inicio{margin:0}
+      #btn-comecar{margin-top:14px}
+      .passos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 0}
+      @media (max-width:560px){.passos{grid-template-columns:1fr}}
+      .passo{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:13px 14px}
+      .passo b{display:flex;align-items:center;gap:9px;font-size:.98rem;margin-bottom:4px}
+      .passo b span{width:25px;height:25px;border-radius:50%;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-size:.88rem;flex:none;font-weight:800}
+      .passo p{margin:0;color:var(--muted);font-weight:600;line-height:1.4;font-size:.94rem}
+      .btn{
+        display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
+        border:0;border-radius:16px;padding:15px 20px;font-weight:800;font-size:1.1rem;
+        background:var(--brand);color:var(--brand-ink);text-decoration:none;text-align:center;
+        transition:transform .12s ease,filter .12s ease;
+      }
+      .btn:active{transform:scale(.985)}
+      .btn-wa{background:var(--wa);color:#fff}
+      .btn-ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+      .btn-row{display:grid;gap:10px;margin-top:12px}
+      @media (min-width:600px){.btn-row.dois{grid-template-columns:1fr 1fr}}
+      .rodape{text-align:center;color:var(--muted);font-weight:700;margin:22px 0 0;font-size:.94rem}
+      .rodape strong{color:var(--ink)}
+
+      /* ---------- perguntas ---------- */
+      .hidden{display:none!important}
+      .quiz-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+      .quiz-top .conta{font-weight:800;color:var(--muted)}
+      .voltar{background:none;border:0;color:var(--brand);font-weight:800;padding:8px 4px;min-height:44px}
+      .voltar:disabled{opacity:.35;cursor:default}
+      .barra{height:13px;background:var(--line);border-radius:999px;overflow:hidden;margin-bottom:20px}
+      .barra i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--sang),var(--cole),var(--mela),var(--fleu));transition:width .35s ease}
+      .pergunta{font-family:"Barlow Condensed",system-ui,sans-serif;font-weight:700;font-size:clamp(1.7rem,6vw,2.3rem);line-height:1.08;margin:0 0 6px}
+      .dica{color:var(--muted);font-weight:600;margin:0 0 16px}
+      .opcoes{display:grid;gap:10px}
+      .opcao{
+        display:flex;align-items:center;gap:13px;text-align:left;width:100%;
+        background:var(--bg);border:2px solid var(--line);border-radius:18px;
+        padding:15px;color:var(--ink);font-weight:700;font-size:1.04rem;line-height:1.38;
+        transition:border-color .12s ease,background .12s ease,transform .12s ease;
+      }
+      .opcao:active{transform:scale(.99)}
+      .opcao .letra{
+        width:37px;height:37px;border-radius:50%;flex:none;display:grid;place-items:center;
+        background:var(--card);border:2px solid var(--line);font-weight:800;color:var(--muted);
+      }
+      .opcao .check{
+        margin-left:auto;width:29px;height:29px;border-radius:50%;flex:none;display:grid;place-items:center;
+        border:2px solid var(--line);color:transparent;font-weight:800;background:var(--card);
+      }
+      .opcao.sel{border-color:var(--brand);background:var(--sang-bg)}
+      .opcao.sel .letra{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+      .opcao.sel .check{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+      #btn-avancar{margin-top:16px;animation:avancar-entra .25s ease}
+      @keyframes avancar-entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+      /* ---------- resultado ---------- */
+      .res-hero{text-align:center;padding:26px 20px 22px}
+      .res-ola{font-weight:800;color:var(--muted);margin:0 0 4px;font-size:1.05rem}
+      .res-nome{font-family:"Barlow Condensed",system-ui,sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(2.6rem,10vw,4rem);line-height:1;margin:0}
+      .res-apelido{display:inline-block;margin-top:12px;font-weight:800;padding:7px 17px;border-radius:999px;font-size:1.02rem}
+      .res-desc{color:var(--muted);font-weight:600;line-height:1.55;font-size:1.07rem;max-width:54ch;margin:16px auto 0}
+      .res-desc strong{color:var(--ink)}
+      .medidores{display:grid;gap:13px;margin-top:4px}
+      .medidor .rotulo{display:flex;justify-content:space-between;gap:10px;font-weight:800;margin-bottom:5px}
+      .medidor .rotulo small{color:var(--muted);font-weight:700}
+      .medidor .trilho{height:15px;background:var(--line);border-radius:999px;overflow:hidden}
+      .medidor .trilho i{display:block;height:100%;width:0;border-radius:999px;transition:width .8s ease}
+      .segundo{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:15px;margin-top:16px;line-height:1.5;font-weight:600;color:var(--muted)}
+      .segundo strong{color:var(--ink)}
+      .lista{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+      .lista li{display:flex;gap:12px;align-items:flex-start;font-weight:700;line-height:1.45}
+      .lista li i{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:.9rem;margin-top:1px}
+      .cuidado{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:15px;line-height:1.55;font-weight:600;color:var(--muted)}
+      .cuidado strong{color:var(--ink)}
+      .frase{
+        text-align:center;font-family:"Barlow Condensed",system-ui,sans-serif;font-weight:700;
+        font-size:clamp(1.5rem,5.5vw,2rem);line-height:1.2;margin:0;padding:4px;
+      }
+      .obs{color:var(--muted);font-weight:600;line-height:1.55;font-size:.97rem;margin:0}
+      .obs strong{color:var(--ink)}
+      .copiado{display:none;text-align:center;font-weight:800;color:var(--fleu);margin:12px 0 0}
+      .copiado.on{display:block}
+      @media (prefers-reduced-motion:reduce){
+        *{transition:none!important;scroll-behavior:auto!important}
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <div class="checker" aria-hidden="true"></div>
+
+      <!-- ===================== INÍCIO ===================== -->
+      <section id="tela-inicio">
+        <div class="hero">
+          <p class="kicker">Teste dos 4 temperamentos <span>· Mente MX · @mentemx</span></p>
+          <h1>Qual é o seu temperamento <em>de piloto?</em></h1>
+          <p class="lead">
+            Cada piloto sente a pressão, reage e compete de um jeito próprio.
+            Responda <strong>20 perguntas</strong> sobre treino, pista, box e largada —
+            e descubra qual temperamento aparece mais em você.
+          </p>
+          <div class="chips" aria-label="Os quatro temperamentos">
+            <span class="chip"><i style="background:var(--sang)"></i>Sanguíneo <small>o animado</small></span>
+            <span class="chip"><i style="background:var(--cole)"></i>Colérico <small>o determinado</small></span>
+            <span class="chip"><i style="background:var(--mela)"></i>Melancólico <small>o analítico</small></span>
+            <span class="chip"><i style="background:var(--fleu)"></i>Fleumático <small>o calmo</small></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Antes de largar</h2>
+          <p class="sub">Conta pra gente quem está respondendo:</p>
+          <form id="form-inicio" novalidate>
+            <div class="fields">
+              <div>
+                <label for="nome">Seu nome</label>
+                <input id="nome" type="text" autocomplete="name" enterkeyhint="next" aria-describedby="aviso" placeholder="Nome" />
+              </div>
+              <div>
+                <label for="idade">Sua idade</label>
+                <input id="idade" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" enterkeyhint="go" aria-describedby="aviso" placeholder="Ex.: 25" />
+              </div>
+            </div>
+            <p class="aviso" id="aviso" role="alert"></p>
+            <button class="btn" id="btn-comecar" type="submit">Começar o teste →</button>
+          </form>
+
+          <div class="passos">
+            <div class="passo"><b><span>1</span>Sem resposta certa</b><p>Não existe certo ou errado. Só existe o seu jeito de ser.</p></div>
+            <div class="passo"><b><span>2</span>Marque o que parece com você</b><p>Pense em como você é na maioria dos treinos e das provas, não só hoje.</p></div>
+            <div class="passo"><b><span>3</span>Veja e envie o resultado</b><p>No final, você pode mandar seu resultado pelo WhatsApp.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== PERGUNTAS ===================== -->
+      <section id="tela-quiz" class="hidden" aria-live="polite">
+        <div class="card" style="margin-top:0">
+          <div class="quiz-top">
+            <button class="voltar" id="btn-voltar" type="button">← Voltar</button>
+            <span class="conta" id="conta">Pergunta 1 de 20</span>
+          </div>
+          <div class="barra" role="progressbar" aria-label="Progresso do teste" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" id="barra">
+            <i id="barra-fill"></i>
+          </div>
+          <h2 class="pergunta" id="pergunta"></h2>
+          <p class="dica">Marque a opção que mais parece com você e toque em Avançar.</p>
+          <div class="opcoes" id="opcoes"></div>
+          <button class="btn hidden" id="btn-avancar" type="button">Avançar →</button>
+        </div>
+      </section>
+
+      <!-- ===================== RESULTADO ===================== -->
+      <section id="tela-resultado" class="hidden">
+        <div class="card res-hero" style="margin-top:0">
+          <p class="res-ola" id="res-ola"></p>
+          <p class="res-nome" id="res-nome"></p>
+          <span class="res-apelido" id="res-apelido"></span>
+          <p class="res-desc" id="res-desc"></p>
+        </div>
+
+        <div class="card">
+          <h2>Seu resultado completo</h2>
+          <p class="sub">Veja como cada temperamento apareceu nas suas respostas:</p>
+          <div class="medidores" id="medidores"></div>
+          <p class="segundo" id="segundo"></p>
+        </div>
+
+        <div class="card">
+          <h2>Seus pontos fortes na pista</h2>
+          <p class="sub">O que esse temperamento coloca a seu favor como piloto:</p>
+          <ul class="lista" id="fortes"></ul>
+        </div>
+
+        <div class="card">
+          <h2>Onde pode pegar</h2>
+          <p class="sub">Todo temperamento tem um lado que, sob pressão, pode atrapalhar. Conhecer o seu é metade do trabalho.</p>
+          <p class="cuidado" id="cuidado"></p>
+        </div>
+
+        <div class="card">
+          <h2>O que te ajuda a ficar focado e confiante</h2>
+          <p class="sub">Estratégias simples para usar no treino, no box e na largada:</p>
+          <ul class="lista" id="ajudas"></ul>
+        </div>
+
+        <div class="card">
+          <p class="frase" id="frase"></p>
+        </div>
+
+        <div class="card">
+          <h2>Enviar seu resultado</h2>
+          <p class="sub">Toque no botão verde para mandar o resultado pelo WhatsApp, ou copie para colar onde quiser.</p>
+          <a class="btn btn-wa" id="btn-whats" href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+          <div class="btn-row dois">
+            <button class="btn btn-ghost" id="btn-copiar" type="button">Copiar resultado</button>
+            <button class="btn btn-ghost" id="btn-refazer" type="button">Refazer o teste</button>
+          </div>
+          <p class="copiado" id="copiado">Resultado copiado! Agora é só colar no WhatsApp.</p>
+        </div>
+
+        <div class="card">
+          <p class="obs">
+            <strong>Uma observação importante:</strong> este teste é uma ferramenta de
+            autoconhecimento para ajudar na mentoria — ele serve para você se conhecer
+            melhor e conversar sobre o que te ajuda a performar. Ele <strong>não é um
+            diagnóstico</strong> e não define quem você é como piloto.
+          </p>
+        </div>
+      </section>
+
+      <p class="rodape"><strong>Mente MX</strong> · preparação mental para pilotos · @mentemx</p>
+    </main>
+
+    <script>
+      var PERFIS = {
+        sang: {
+          nome: "Sanguíneo", apelido: "o animado", cor: "var(--sang)", corBg: "var(--sang-bg)",
+          desc: "Você tem uma <strong>energia que contagia o box inteiro</strong>. Gosta de gente, de conversa e de novidade, entra fácil no clima da prova e, quando algo dá errado, costuma se recuperar rápido. Piloto sanguíneo rende muito quando está leve e se divertindo em cima da moto.",
+          segundo: "esse lado animado e comunicativo também aparece bastante em você",
+          fortes: [
+            "Entra fácil no ambiente da prova e cria conexão com equipe e outros pilotos",
+            "Se recupera rápido de um erro, de uma queda ou de uma bateria ruim",
+            "Pilotagem solta e criativa, com coragem para tentar linhas novas",
+            "Traz leveza para o box nos momentos de pressão"
+          ],
+          cuidado: "Sob pressão, a animação pode virar <strong>distração</strong>: conversa demais no parque fechado, perde o foco na rotina pré-largada ou acelera na empolgação sem ler a pista. Não é falta de talento — é energia que precisa de direção.",
+          ajudas: [
+            "Crie uma rotina curta e fixa antes da largada: mesmo aquecimento, mesma respiração, mesma frase",
+            "No parque fechado, diminua a conversa nos últimos minutos e visualize só a primeira volta",
+            "Tenha uma palavra-âncora para voltar ao foco quando a cabeça dispersar (ex.: “presente”)",
+            "Durma bem na véspera: descansado, sua animação vira força; cansado, vira distração"
+          ],
+          frase: "“Minha energia é minha força. Eu respiro, foco e acelero!”"
+        },
+        cole: {
+          nome: "Colérico", apelido: "o determinado", cor: "var(--cole)", corBg: "var(--cole-bg)",
+          desc: "Você <strong>sabe o que quer e vai atrás</strong>. É competitivo, gosta de desafio e não aceita perder fácil. Quando coloca uma meta na cabeça — um tempo, uma posição, um título — faz o que for preciso para alcançar. É o piloto que puxa o ritmo do treino.",
+          segundo: "esse lado determinado e competitivo também aparece bastante em você",
+          fortes: [
+            "Determinação: quando decide uma meta, treina até alcançar",
+            "Coragem para disputar posição e encarar pista difícil",
+            "Perfil de liderança: organiza, decide e puxa a equipe para frente",
+            "Foco alto quando o objetivo está claro"
+          ],
+          cuidado: "Quando o resultado não vem, a <strong>frustração bate forte</strong> — e pode sair em forma de raiva no box, discussão com a equipe ou pilotagem forçada, tentando recuperar tudo numa volta só. A mesma força que te faz vencer pode te tirar da prova se não for administrada.",
+          ajudas: [
+            "Depois de um erro, pergunte: “o que eu aprendi? Qual é o próximo passo?” — em vez de só se cobrar",
+            "Antes de responder no calor do momento, respire e conte até 10; converse com a equipe de cabeça fria",
+            "Divida a meta grande em metas de bateria: largada, ritmo, constância",
+            "Descanso também é treino: corpo e cabeça recuperados decidem melhor sob pressão"
+          ],
+          frase: "“Eu sou determinado. Eu respiro, penso e sigo atacando!”"
+        },
+        mela: {
+          nome: "Melancólico", apelido: "o analítico", cor: "var(--mela)", corBg: "var(--mela-bg)",
+          desc: "Você <strong>lê a pista como poucos</strong>. Percebe detalhe de traçado, de acerto da moto e do seu próprio corpo que quase ninguém vê. É caprichoso na preparação, leal à equipe e pensa antes de agir. Quando está confiante no plano, é um piloto muito difícil de bater.",
+          segundo: "esse lado analítico e detalhista também aparece bastante em você",
+          fortes: [
+            "Leitura de pista e atenção aos detalhes do traçado e do acerto",
+            "Preparação caprichosa: equipamento, rotina e estratégia bem pensados",
+            "Aprende com cada erro e evolui de forma consistente",
+            "Lealdade e seriedade com a equipe e com o processo"
+          ],
+          cuidado: "Às vezes você <strong>se cobra demais e fica repensando um erro</strong> por horas — a largada perdida, a volta que escapou. Isso pesa na cabeça e pode travar a próxima bateria. Lembre: você não precisa de uma prova perfeita para ser um grande piloto.",
+          ajudas: [
+            "Saber o plano passo a passo (horários, rotina, estratégia) te deixa seguro — monte o seu na véspera",
+            "Se a cabeça encher de preocupações, anote tudo e resolva uma de cada vez",
+            "Depois da bateria, faça o debrief com hora para acabar: anotou, aprendeu, virou a página",
+            "Tenha uma pessoa de confiança na equipe para conversar quando a cobrança apertar"
+          ],
+          frase: "“Eu analiso, preparo e executo. Um passo de cada vez, eu chego lá!”"
+        },
+        fleu: {
+          nome: "Fleumático", apelido: "o calmo", cor: "var(--fleu)", corBg: "var(--fleu-bg)",
+          desc: "Você traz <strong>calma para dentro da prova</strong>. É paciente, observa tudo antes de agir e não se desespera quando a bateria aperta. Sua constância é uma arma: enquanto outros erram na afobação, você mantém o ritmo e colhe o resultado.",
+          segundo: "esse lado calmo e paciente também aparece bastante em você",
+          fortes: [
+            "Cabeça fria mesmo com pressão, público e disputa por posição",
+            "Constância de ritmo: erra pouco e termina forte",
+            "Escuta bem a equipe e mantém o box em paz nos momentos tensos",
+            "Paciência para construir resultado ao longo da temporada"
+          ],
+          cuidado: "Às vezes você <strong>guarda o que sente e demora para se impor</strong> — aceita um acerto que não gostou, não pede o que precisa ou entra na largada “morno”, sem a agressividade que a primeira curva pede. Sua voz e sua vontade também precisam aparecer.",
+          ajudas: [
+            "Diga o que você precisa para a equipe, com calma e clareza — sua opinião tem valor",
+            "Antes da largada, faça uma ativação física e mental: corpo acordado, cabeça no modo ataque",
+            "Defina uma meta agressiva para a primeira volta, para não entrar no ritmo dos outros",
+            "Rotina tranquila e previsível no dia da prova faz você render o seu melhor"
+          ],
+          frase: "“Minha calma é minha força. Eu ativo, ataco e mantenho o ritmo!”"
+        }
+      };
+
+      var PERGUNTAS = [
+        { q: "Quando você chega a uma pista ou etapa nova, como costuma ser?", op: [
+          ["sang","Já vou cumprimentando todo mundo e entrando no clima"],
+          ["mela","Fico mais quieto no começo, observando a pista e o ambiente"],
+          ["cole","Já quero saber o cronograma e ir direto ao que importa"],
+          ["fleu","Chego tranquilo e vou me adaptando no meu ritmo"] ] },
+        { q: "No box, com a equipe e os outros pilotos, você geralmente…", op: [
+          ["cole","Gosta de organizar as coisas e decidir o que vai ser feito"],
+          ["sang","Conversa, brinca e chama todo mundo para perto"],
+          ["fleu","Acompanha de boa, sem pressa e sem confusão"],
+          ["mela","Prefere ficar com poucas pessoas, mais na sua"] ] },
+        { q: "Se algo dá errado no treino — um tombo, um tempo ruim —, o que acontece primeiro?", op: [
+          ["mela","Fico repassando o erro na cabeça, querendo entender cada detalhe"],
+          ["cole","Fico frustrado, mas já quero voltar para a pista e acertar"],
+          ["sang","Tento levar na esportiva e logo me animo outra vez"],
+          ["fleu","Respiro, fico calmo e tento de novo sem me desesperar"] ] },
+        { q: "No parque fechado, esperando a largada, você se sente…", op: [
+          ["fleu","Calmo por fora, mesmo com um frio na barriga"],
+          ["sang","Animado, com vontade de conversar para aliviar a tensão"],
+          ["mela","Preocupado, repassando o plano na cabeça várias vezes"],
+          ["cole","Concentrado e com fome de dar o meu melhor"] ] },
+        { q: "Quando o treinador ou o mecânico te corrige, você…", op: [
+          ["sang","Escuta, mas às vezes se distrai ou esquece rapidinho"],
+          ["fleu","Escuta com calma e aplica no seu tempo"],
+          ["cole","Quer mostrar logo na pista que consegue fazer melhor"],
+          ["mela","Leva bem a sério e fica pensando naquilo depois"] ] },
+        { q: "Na preparação para a prova, com a equipe, você é mais de…", op: [
+          ["mela","Conferir cada detalhe para estar tudo perfeito"],
+          ["sang","Animar o grupo e manter o clima leve"],
+          ["fleu","Ajudar todo mundo a se entender e manter a paz"],
+          ["cole","Organizar quem faz o quê e cobrar o prazo"] ] },
+        { q: "Quando o resultado vem abaixo do que você queria…", op: [
+          ["cole","Fico bem frustrado, porque eu queria muito aquele resultado"],
+          ["fleu","Aceito, fico de boa e penso na próxima etapa"],
+          ["sang","Logo me distraio com outra coisa e o clima melhora"],
+          ["mela","Fico chateado e repenso tudo o que poderia ter feito diferente"] ] },
+        { q: "Seu fim de semana livre perfeito tem…", op: [
+          ["sang","Galera, rolê, risada e muita conversa"],
+          ["fleu","Descanso, filme e um tempo tranquilo em casa"],
+          ["cole","Desafio, esporte e alguma coisa emocionante para fazer"],
+          ["mela","Um tempo sozinho para pensar, ouvir música ou cuidar das minhas coisas"] ] },
+        { q: "Se um companheiro de equipe está abatido depois de uma bateria ruim, você…", op: [
+          ["fleu","Fica por perto, com calma, só fazendo companhia"],
+          ["mela","Percebe rapidinho e se preocupa de verdade com ele"],
+          ["sang","Tenta animar o cara com conversa e brincadeira"],
+          ["cole","Já pensa numa solução e ajuda ele a resolver"] ] },
+        { q: "Quando discorda de uma regra ou de uma decisão da direção de prova…", op: [
+          ["cole","Questiono e defendo o que eu penso"],
+          ["mela","Fico incomodado por dentro e penso muito naquilo"],
+          ["fleu","Aceito para não criar confusão, mesmo não gostando"],
+          ["sang","Falo o que penso na hora, do meu jeito espontâneo"] ] },
+        { q: "Aprender uma técnica nova e difícil — um salto, os whoops, uma curva diferente — é…", op: [
+          ["mela","Algo que eu quero fazer bem certinho, passo a passo"],
+          ["fleu","Algo que eu aprendo devagar, sem pressa e sem estresse"],
+          ["sang","Divertido, principalmente treinando junto com a galera"],
+          ["cole","Um desafio que me dá vontade de vencer"] ] },
+        { q: "Quando você fica irritado ou frustrado na prova…", op: [
+          ["sang","Falo na hora, coloco para fora e logo passa"],
+          ["cole","Fico intenso e quero resolver aquilo na hora"],
+          ["mela","Guardo um pouco e fico remoendo por dentro"],
+          ["fleu","Fico quieto e espero a irritação passar"] ] },
+        { q: "Numa etapa cheia, com muito público e movimento no parque fechado, você…", op: [
+          ["fleu","Fica de boa, conversando com poucas pessoas"],
+          ["cole","Gosta de estar no meio da ação e participar de tudo"],
+          ["sang","Se sente em casa: conversa com todo mundo"],
+          ["mela","Às vezes se sente cansado ou incomodado com tanta gente"] ] },
+        { q: "Seu equipamento, sua caixa de ferramentas e suas coisas no box costumam ser…", op: [
+          ["cole","Práticos: sei onde está o que eu preciso para agir rápido"],
+          ["mela","Bem organizados e conferidos, cada coisa no seu lugar"],
+          ["sang","Um pouco bagunçados, porque eu me distraio fácil"],
+          ["fleu","Simples e tranquilos, sem muita preocupação com perfeição"] ] },
+        { q: "Esperar a sua vez — no parque fechado, no gate, numa fila — é…", op: [
+          ["sang","Difícil, porque fico animado e quero conversar e me mexer"],
+          ["mela","Um tempo para pensar e me preparar por dentro"],
+          ["fleu","Tranquilo, eu espero sem me estressar"],
+          ["cole","Difícil, porque quero que chegue logo a minha hora de acelerar"] ] },
+        { q: "Quando você recebe um elogio depois de uma boa bateria…", op: [
+          ["mela","Fico feliz, mas também um pouco sem graça"],
+          ["sang","Adoro! Fico todo animado e conto para todo mundo"],
+          ["fleu","Fico contente por dentro, do meu jeito quieto"],
+          ["cole","Fico orgulhoso e com vontade de fazer ainda melhor"] ] },
+        { q: "Se os planos mudam de repente — chuva, atraso, troca de traçado…", op: [
+          ["cole","Me adapto rápido e já penso no novo plano"],
+          ["fleu","Tudo bem, vou junto sem reclamar muito"],
+          ["mela","Fico inseguro, porque já tinha me preparado para o outro cenário"],
+          ["sang","Acho até divertido, adoro uma novidade"] ] },
+        { q: "Falar em público — entrevista, câmera, briefing com a equipe — é…", op: [
+          ["sang","Legal, eu gosto de atenção e de me expressar"],
+          ["fleu","Ok: se eu estiver preparado, falo com calma"],
+          ["cole","Uma chance de mostrar o que eu sei e o que eu quero"],
+          ["mela","Dá vergonha e medo de falar besteira na frente dos outros"] ] },
+        { q: "Depois de um dia cansativo de prova, você recarrega as energias…", op: [
+          ["fleu","Descansando quieto, sem muita agitação"],
+          ["sang","Conversando e rindo com quem eu gosto"],
+          ["mela","Ficando um tempo sozinho, pensando ou fazendo algo que eu curto"],
+          ["cole","Fazendo esporte ou alguma atividade para gastar a energia"] ] },
+        { q: "O que mais te ajuda a se sentir confiante e focado na largada?", op: [
+          ["mela","Saber exatamente o que vai acontecer, passo a passo"],
+          ["cole","Ter uma meta clara e saber o que eu quero conquistar"],
+          ["fleu","Um ambiente calmo, sem gritos e sem pressa"],
+          ["sang","Estar perto de pessoas que me animam e acreditam em mim"] ] }
+      ];
+
+      var respostas = new Array(PERGUNTAS.length).fill(null);
+      var atual = 0;
+      var textoResultado = "";
+
+      function $(id){ return document.getElementById(id); }
+      function mostrar(id){
+        ["tela-inicio","tela-quiz","tela-resultado"].forEach(function(t){
+          $(t).classList.toggle("hidden", t !== id);
+        });
+        window.scrollTo(0,0);
+      }
+
+      // Idade liberada para pilotos jovens e adultos (8 a 99 anos).
+      // Aceita também quem digita "25 anos": aproveita só o número.
+      function idadeNumero(){
+        var achou = $("idade").value.match(/\d+/);
+        return achou ? parseInt(achou[0], 10) : NaN;
+      }
+
+      function idadeValida(){
+        var idade = idadeNumero();
+        return idade >= 8 && idade <= 99;
+      }
+
+      function mensagemErro(nomeOk, idadeOk){
+        var idadeTexto = $("idade").value.trim();
+        var idade = idadeNumero();
+        var problemaIdade = "";
+        if (!idadeOk) {
+          if (idadeTexto.length === 0) {
+            problemaIdade = "falta sua idade — digite só o número, por exemplo: 25";
+          } else if (idade >= 1900 && idade <= 2100) {
+            problemaIdade = "isso parece o ano em que você nasceu — digite só sua idade, por exemplo: 25";
+          } else {
+            problemaIdade = "confira sua idade — digite um número entre 8 e 99, por exemplo: 25";
+          }
+        }
+        if (!nomeOk && !idadeOk) {
+          return "Falta preencher seu nome e " + problemaIdade + ".";
+        }
+        if (!nomeOk) return "Falta preencher seu nome.";
+        return problemaIdade.charAt(0).toUpperCase() + problemaIdade.slice(1) + ".";
+      }
+
+      function comecarTeste(){
+        var nomeOk = $("nome").value.trim().length > 0;
+        var idadeOk = idadeValida();
+        var ok = nomeOk && idadeOk;
+        $("nome").classList.toggle("erro", !nomeOk);
+        $("idade").classList.toggle("erro", !idadeOk);
+        $("nome").setAttribute("aria-invalid", nomeOk ? "false" : "true");
+        $("idade").setAttribute("aria-invalid", idadeOk ? "false" : "true");
+        var aviso = $("aviso");
+        aviso.textContent = ok ? "" : mensagemErro(nomeOk, idadeOk);
+        aviso.classList.toggle("on", !ok);
+        if (!ok) {
+          (nomeOk ? $("idade") : $("nome")).focus();
+          return;
+        }
+        if (document.activeElement) document.activeElement.blur();
+        atual = 0;
+        mostrar("tela-quiz");
+        renderPergunta();
+      }
+
+      // Botão "Começar" e Enter/Concluir no campo da idade avançam o teste.
+      $("form-inicio").addEventListener("submit", function(e){
+        e.preventDefault();
+        comecarTeste();
+      });
+
+      // Enter no nome leva para a idade (ou já começa, se estiver tudo preenchido).
+      $("nome").addEventListener("keydown", function(e){
+        if (e.key !== "Enter") return;
+        if ($("nome").value.trim().length > 0 && !idadeValida()) {
+          e.preventDefault();
+          $("idade").focus();
+        }
+      });
+
+      ["nome", "idade"].forEach(function(id){
+        $(id).addEventListener("input", function(){
+          $(id).classList.remove("erro");
+          $(id).removeAttribute("aria-invalid");
+          $("aviso").classList.remove("on");
+        });
+      });
+
+      function renderPergunta(){
+        var p = PERGUNTAS[atual];
+        $("conta").textContent = "Pergunta " + (atual + 1) + " de " + PERGUNTAS.length;
+        $("pergunta").textContent = p.q;
+        var feitas = respostas.filter(function(r){ return r !== null; }).length;
+        $("barra-fill").style.width = (feitas / PERGUNTAS.length * 100) + "%";
+        $("barra").setAttribute("aria-valuenow", feitas);
+        $("btn-voltar").disabled = atual === 0;
+
+        var letras = ["A","B","C","D"];
+        var box = $("opcoes");
+        box.innerHTML = "";
+        p.op.forEach(function(op, i){
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "opcao" + (respostas[atual] === op[0] ? " sel" : "");
+          b.setAttribute("aria-pressed", respostas[atual] === op[0] ? "true" : "false");
+          b.innerHTML = '<span class="letra">' + letras[i] + '</span><span></span><span class="check" aria-hidden="true">✓</span>';
+          b.children[1].textContent = op[1];
+          b.addEventListener("click", function(){
+            respostas[atual] = op[0];
+            Array.prototype.forEach.call(box.children, function(c){
+              c.classList.remove("sel");
+              c.setAttribute("aria-pressed","false");
+            });
+            b.classList.add("sel");
+            b.setAttribute("aria-pressed","true");
+            var feitas2 = respostas.filter(function(r){ return r !== null; }).length;
+            $("barra-fill").style.width = (feitas2 / PERGUNTAS.length * 100) + "%";
+            $("barra").setAttribute("aria-valuenow", feitas2);
+            atualizarBotaoAvancar();
+            // Garante que o botão fique visível sem o usuário precisar rolar.
+            var suave = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            $("btn-avancar").scrollIntoView({ behavior: suave ? "smooth" : "auto", block: "nearest" });
+          });
+          box.appendChild(b);
+        });
+        atualizarBotaoAvancar();
+      }
+
+      // O botão de avançar só aparece depois que o usuário seleciona uma opção
+      // (ou já aparece ao voltar para uma pergunta respondida). Na última
+      // pergunta, ele vira "Ver resultado".
+      function atualizarBotaoAvancar(){
+        var btn = $("btn-avancar");
+        btn.textContent = atual < PERGUNTAS.length - 1 ? "Avançar →" : "Ver resultado →";
+        btn.classList.toggle("hidden", respostas[atual] === null);
+      }
+
+      $("btn-avancar").addEventListener("click", function(){
+        if (respostas[atual] === null) return;
+        if (atual < PERGUNTAS.length - 1) { atual++; renderPergunta(); }
+        else { mostrarResultado(); }
+      });
+
+      $("btn-voltar").addEventListener("click", function(){
+        if (atual > 0) { atual--; renderPergunta(); }
+      });
+
+      function mostrarResultado(){
+        var pontos = { sang:0, cole:0, mela:0, fleu:0 };
+        respostas.forEach(function(r){ if (r) pontos[r]++; });
+        var ordem = Object.keys(pontos).sort(function(a,b){ return pontos[b] - pontos[a]; });
+        var principal = ordem[0], segundo = ordem[1];
+        var perfil = PERFIS[principal], perfil2 = PERFIS[segundo];
+        var nome = $("nome").value.trim();
+        var idade = idadeNumero();
+        var primeiroNome = nome.split(/\s+/)[0];
+
+        function pct(k){ return Math.round(pontos[k] / PERGUNTAS.length * 100); }
+
+        $("res-ola").textContent = "Fala, " + primeiroNome + "! Seu temperamento principal é:";
+        $("res-nome").textContent = perfil.nome;
+        var apelido = $("res-apelido");
+        apelido.textContent = perfil.apelido + " · " + pct(principal) + "%";
+        apelido.style.background = perfil.corBg;
+        apelido.style.color = perfil.cor;
+        $("res-desc").innerHTML = perfil.desc;
+
+        var med = $("medidores");
+        med.innerHTML = "";
+        ordem.forEach(function(k){
+          var p = PERFIS[k];
+          var div = document.createElement("div");
+          div.className = "medidor";
+          div.innerHTML =
+            '<div class="rotulo"><span></span><span>' + pct(k) + '%</span></div>' +
+            '<div class="trilho"><i></i></div>';
+          div.querySelector(".rotulo span").innerHTML =
+            p.nome + ' <small>· ' + p.apelido + '</small>';
+          var fill = div.querySelector(".trilho i");
+          fill.style.background = p.cor;
+          med.appendChild(div);
+          requestAnimationFrame(function(){
+            requestAnimationFrame(function(){ fill.style.width = pct(k) + "%"; });
+          });
+        });
+
+        if (pct(segundo) >= 15) {
+          $("segundo").innerHTML =
+            "E tem mais: o <strong>" + perfil2.nome.toLowerCase() + "</strong> (" + pct(segundo) +
+            "%) também mora em você — " + perfil2.segundo + ". É essa combinação que faz o seu estilo de pilotagem ser só seu.";
+        } else {
+          $("segundo").innerHTML =
+            "Dessa vez, o <strong>" + perfil.nome.toLowerCase() + "</strong> apareceu bem forte e os outros " +
+            "temperamentos apareceram só um pouco. Com o tempo e a experiência, essa combinação pode mudar — " +
+            "e é isso que faz o seu estilo de pilotagem ser só seu.";
+        }
+
+        function preencherLista(id, itens, cor, corBg, simbolo){
+          var ul = $(id);
+          ul.innerHTML = "";
+          itens.forEach(function(item){
+            var li = document.createElement("li");
+            li.innerHTML = '<i aria-hidden="true">' + simbolo + '</i><span></span>';
+            var icone = li.querySelector("i");
+            icone.style.background = corBg;
+            icone.style.color = cor;
+            li.querySelector("span").textContent = item;
+            ul.appendChild(li);
+          });
+        }
+        preencherLista("fortes", perfil.fortes, perfil.cor, perfil.corBg, "★");
+        preencherLista("ajudas", perfil.ajudas, perfil.cor, perfil.corBg, "✓");
+        $("cuidado").innerHTML = perfil.cuidado;
+        $("frase").textContent = perfil.frase;
+        $("copiado").classList.remove("on");
+
+        var linhas = [
+          "*Teste dos 4 Temperamentos — Pilotos*",
+          "",
+          "Nome: " + nome + " (" + idade + " anos)",
+          "Temperamento principal: *" + perfil.nome + "* — " + perfil.apelido + " (" + pct(principal) + "%)",
+          (pct(segundo) >= 15 ? "Também aparece bastante: " : "Segundo que mais aparece: ") + perfil2.nome + " — " + perfil2.apelido + " (" + pct(segundo) + "%)",
+          "",
+          "Resultado completo:",
+          "• Sanguíneo (o animado): " + pct("sang") + "%",
+          "• Colérico (o determinado): " + pct("cole") + "%",
+          "• Melancólico (o analítico): " + pct("mela") + "%",
+          "• Fleumático (o calmo): " + pct("fleu") + "%",
+          "",
+          "Meus pontos fortes na pista:",
+          perfil.fortes.map(function(f){ return "• " + f; }).join("\n"),
+          "",
+          "O que me ajuda a ficar focado e confiante:",
+          perfil.ajudas.map(function(a){ return "• " + a; }).join("\n"),
+          "",
+          "Frase para lembrar: " + perfil.frase,
+          "",
+          "Mente MX · @mentemx"
+        ];
+        textoResultado = linhas.join("\n");
+        $("btn-whats").href = "https://wa.me/?text=" + encodeURIComponent(textoResultado);
+
+        mostrar("tela-resultado");
+      }
+
+      $("btn-copiar").addEventListener("click", function(){
+        function feito(){ $("copiado").classList.add("on"); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(textoResultado).then(feito).catch(function(){ fallback(); });
+        } else { fallback(); }
+        function fallback(){
+          var ta = document.createElement("textarea");
+          ta.value = textoResultado;
+          ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); feito(); } catch(e) {}
+          document.body.removeChild(ta);
+        }
+      });
+
+      $("btn-refazer").addEventListener("click", function(){
+        respostas = new Array(PERGUNTAS.length).fill(null);
+        atual = 0;
+        mostrar("tela-inicio");
+      });
+    </script>
+  </body>
+</html>
