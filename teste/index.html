@@ -1,1 +1,738 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Teste dos 4 Temperamentos | Mente MX</title><meta http-equiv="refresh" content="0; url=https://muse.ai/s/teste-dos-4-temperamentos-xuxy6t0xsoxc8xtk/8hC_lD4cVCugAc66vWAI-WjXLdfUuhTzsScHcAdwmoY"></head><body><p>Abrindo o teste…</p></body></html>
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Teste dos 4 Temperamentos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#f4f1ff; --card:#ffffff; --ink:#2b2140; --muted:#6f6488;
+        --line:#e5def7; --sang:#f07f2e; --cole:#e34a6b; --mela:#7a68d8; --fleu:#1f9d8f;
+        --sang-bg:#fff1e4; --cole-bg:#ffe9ee; --mela-bg:#eeeaff; --fleu-bg:#e2f5f1;
+        --primary:#5b3df0; --primary-ink:#ffffff; --wa:#1faa55;
+        --shadow:0 18px 44px rgba(64,42,140,.14);
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#161221; --card:#221b36; --ink:#f4f0ff; --muted:#b9aed4;
+          --line:#3a3058; --sang-bg:#3d2a18; --cole-bg:#3d1f2a; --mela-bg:#2c2750; --fleu-bg:#173b37;
+          --primary:#8b74ff; --shadow:0 18px 44px rgba(0,0,0,.4);
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0; background:var(--bg); color:var(--ink);
+        font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+        padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+      }
+      button,input{font:inherit}
+      button{min-height:44px;cursor:pointer}
+      .wrap{max-width:760px;margin:0 auto;padding:20px 16px 56px}
+
+      /* ---------- intro ---------- */
+      .hero{
+        position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);
+        border-radius:28px;padding:30px 24px 26px;box-shadow:var(--shadow);
+      }
+      .petals{position:absolute;right:-34px;top:-34px;width:190px;height:190px;opacity:.9;pointer-events:none}
+      .petals span{position:absolute;width:96px;height:96px;border-radius:50% 50% 50% 8px}
+      .petals span:nth-child(1){background:var(--sang);left:0;top:0;transform:rotate(-8deg)}
+      .petals span:nth-child(2){background:var(--cole);right:0;top:0;transform:rotate(82deg)}
+      .petals span:nth-child(3){background:var(--fleu);left:0;bottom:0;transform:rotate(188deg)}
+      .petals span:nth-child(4){background:var(--mela);right:0;bottom:0;transform:rotate(278deg)}
+      @media (max-width:600px){
+        .petals{width:104px;height:104px;right:-40px;top:-40px;opacity:.85}
+        .petals span{width:54px;height:54px}
+        h1{max-width:9ch}
+      }
+      .kicker{font-weight:900;letter-spacing:.08em;text-transform:uppercase;font-size:.78rem;color:var(--primary);margin:0 0 8px}
+      h1{font-family:"Baloo 2",system-ui,sans-serif;font-size:clamp(2rem,7vw,3.1rem);line-height:1.05;margin:0 0 12px;max-width:12ch}
+      .lead{font-size:1.08rem;line-height:1.55;color:var(--muted);margin:0;max-width:52ch;font-weight:700}
+      .lead strong{color:var(--ink)}
+      .chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 4px}
+      .chip{display:inline-flex;align-items:center;gap:8px;font-weight:900;font-size:.92rem;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg)}
+      .chip i{width:12px;height:12px;border-radius:50%;flex:none}
+      .chip small{color:var(--muted);font-weight:800}
+
+      .card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:24px;box-shadow:var(--shadow);margin-top:18px}
+      .card h2{font-family:"Baloo 2",system-ui,sans-serif;font-size:1.45rem;margin:0 0 6px}
+      .card .sub{color:var(--muted);font-weight:700;line-height:1.5;margin:0 0 18px}
+      .fields{display:grid;grid-template-columns:1fr 130px;gap:12px}
+      @media (max-width:480px){.fields{grid-template-columns:1fr 108px}}
+      label{display:block;font-weight:900;font-size:.92rem;margin-bottom:7px}
+      input{
+        width:100%;min-height:52px;border:2px solid var(--line);border-radius:16px;
+        padding:12px 15px;background:var(--bg);color:var(--ink);font-weight:800;font-size:1.05rem;outline:none;
+      }
+      input:focus{border-color:var(--primary)}
+      input.erro{border-color:var(--cole)}
+      .aviso{display:none;color:var(--cole);font-weight:900;margin:12px 2px 0}
+      .aviso.on{display:block}
+      #form-inicio{margin:0}
+      #btn-comecar{margin-top:16px}
+      .passos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0 0}
+      @media (max-width:560px){.passos{grid-template-columns:1fr}}
+      .passo{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:14px}
+      .passo b{display:flex;align-items:center;gap:9px;font-size:.98rem;margin-bottom:5px}
+      .passo b span{width:26px;height:26px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font-size:.9rem;flex:none}
+      .passo p{margin:0;color:var(--muted);font-weight:700;line-height:1.45;font-size:.94rem}
+      .btn{
+        display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
+        border:0;border-radius:18px;padding:16px 20px;font-weight:900;font-size:1.08rem;
+        background:var(--primary);color:var(--primary-ink);text-decoration:none;text-align:center;
+        transition:transform .12s ease,filter .12s ease;
+      }
+      .btn:active{transform:scale(.985)}
+      .btn-wa{background:var(--wa);color:#fff}
+      .btn-ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+      .btn-row{display:grid;gap:10px;margin-top:14px}
+      @media (min-width:600px){.btn-row.dois{grid-template-columns:1fr 1fr}}
+
+      /* ---------- quiz ---------- */
+      .hidden{display:none!important}
+      .quiz-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+      .quiz-top .conta{font-weight:900;color:var(--muted)}
+      .voltar{background:none;border:0;color:var(--primary);font-weight:900;padding:8px 4px;min-height:40px}
+      .voltar:disabled{opacity:.35;cursor:default}
+      .barra{height:14px;background:var(--line);border-radius:999px;overflow:hidden;margin-bottom:22px}
+      .barra i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--sang),var(--cole),var(--mela),var(--fleu));transition:width .35s ease}
+      .pergunta{font-family:"Baloo 2",system-ui,sans-serif;font-size:clamp(1.5rem,5.4vw,2rem);line-height:1.2;margin:0 0 8px}
+      .dica{color:var(--muted);font-weight:700;margin:0 0 18px}
+      .opcoes{display:grid;gap:11px}
+      .opcao{
+        display:flex;align-items:center;gap:14px;text-align:left;width:100%;
+        background:var(--bg);border:2px solid var(--line);border-radius:20px;
+        padding:16px;color:var(--ink);font-weight:800;font-size:1.04rem;line-height:1.4;
+        transition:border-color .12s ease,background .12s ease,transform .12s ease;
+      }
+      .opcao:active{transform:scale(.99)}
+      .opcao .letra{
+        width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;
+        background:var(--card);border:2px solid var(--line);font-weight:900;color:var(--muted);
+      }
+      .opcao .check{
+        margin-left:auto;width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;
+        border:2px solid var(--line);color:transparent;font-weight:900;background:var(--card);
+      }
+      .opcao.sel{border-color:var(--primary);background:var(--mela-bg)}
+      .opcao.sel .letra{background:var(--primary);border-color:var(--primary);color:#fff}
+      .opcao.sel .check{background:var(--primary);border-color:var(--primary);color:#fff}
+      .btn-avancar{
+        margin-top:16px;position:sticky;z-index:2;
+        bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+        box-shadow:0 12px 28px rgba(64,42,140,.28);
+      }
+
+      /* ---------- resultado ---------- */
+      .res-hero{text-align:center;padding:30px 22px 24px}
+      .res-ola{font-weight:900;color:var(--muted);margin:0 0 4px;font-size:1.05rem}
+      .res-nome{font-family:"Baloo 2",system-ui,sans-serif;font-size:clamp(2.2rem,8vw,3.4rem);line-height:1.05;margin:0}
+      .res-apelido{display:inline-block;margin-top:12px;font-weight:900;padding:8px 18px;border-radius:999px;font-size:1.02rem}
+      .res-desc{color:var(--muted);font-weight:700;line-height:1.6;font-size:1.07rem;max-width:54ch;margin:18px auto 0}
+      .res-desc strong{color:var(--ink)}
+      .medidores{display:grid;gap:14px;margin-top:6px}
+      .medidor .rotulo{display:flex;justify-content:space-between;gap:10px;font-weight:900;margin-bottom:6px}
+      .medidor .rotulo small{color:var(--muted);font-weight:800}
+      .medidor .trilho{height:16px;background:var(--line);border-radius:999px;overflow:hidden}
+      .medidor .trilho i{display:block;height:100%;width:0;border-radius:999px;transition:width .8s ease}
+      .segundo{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:18px;line-height:1.55;font-weight:700;color:var(--muted)}
+      .segundo strong{color:var(--ink)}
+      .lista{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+      .lista li{display:flex;gap:12px;align-items:flex-start;font-weight:800;line-height:1.5}
+      .lista li i{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:.9rem;margin-top:1px}
+      .cuidado{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:16px;line-height:1.6;font-weight:700;color:var(--muted)}
+      .cuidado strong{color:var(--ink)}
+      .frase{
+        text-align:center;font-family:"Baloo 2",system-ui,sans-serif;
+        font-size:clamp(1.3rem,5vw,1.7rem);line-height:1.35;margin:0;padding:6px 4px;
+      }
+      .obs{color:var(--muted);font-weight:700;line-height:1.6;font-size:.96rem;margin:0}
+      .obs strong{color:var(--ink)}
+      .copiado{display:none;text-align:center;font-weight:900;color:var(--fleu);margin:12px 0 0}
+      .copiado.on{display:block}
+      @media (prefers-reduced-motion:reduce){
+        *{transition:none!important;scroll-behavior:auto!important}
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+
+      <!-- ===================== INÍCIO ===================== -->
+      <section id="tela-inicio">
+        <div class="hero">
+          <div class="petals" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          <p class="kicker">Teste dos 4 temperamentos</p>
+          <h1>Qual é o seu jeitinho de ser?</h1>
+          <p class="lead">
+            Todo mundo tem um jeitinho próprio de sentir, reagir e se relacionar.
+            Responda <strong>20 perguntinhas</strong> sobre a escola, as amigas, a família
+            e o treino — e descubra qual temperamento aparece mais em você.
+          </p>
+          <div class="chips" aria-label="Os quatro temperamentos">
+            <span class="chip"><i style="background:var(--sang)"></i>Sanguíneo <small>a animada</small></span>
+            <span class="chip"><i style="background:var(--cole)"></i>Colérico <small>a determinada</small></span>
+            <span class="chip"><i style="background:var(--mela)"></i>Melancólico <small>a sensível</small></span>
+            <span class="chip"><i style="background:var(--fleu)"></i>Fleumático <small>a calma</small></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Antes de começar</h2>
+          <p class="sub">Conta pra gente quem está respondendo:</p>
+          <form id="form-inicio" novalidate>
+            <div class="fields">
+              <div>
+                <label for="nome">Seu nome</label>
+                <input id="nome" type="text" autocomplete="name" enterkeyhint="next" aria-describedby="aviso" placeholder="Nome" />
+              </div>
+              <div>
+                <label for="idade">Sua idade</label>
+                <input id="idade" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" enterkeyhint="go" aria-describedby="aviso" placeholder="Ex.: 11" />
+              </div>
+            </div>
+            <p class="aviso" id="aviso" role="alert"></p>
+            <button class="btn" id="btn-comecar" type="submit">Começar o teste →</button>
+          </form>
+
+          <div class="passos">
+            <div class="passo"><b><span>1</span>Sem resposta certa</b><p>Não existe certo ou errado. Só existe o seu jeitinho.</p></div>
+            <div class="passo"><b><span>2</span>Marque o que parece com você</b><p>Pense em como você é na maioria dos dias, não só hoje. Depois toque em Avançar.</p></div>
+            <div class="passo"><b><span>3</span>Veja e envie o resultado</b><p>No final, você pode mandar seu resultado pelo WhatsApp.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== PERGUNTAS ===================== -->
+      <section id="tela-quiz" class="hidden" aria-live="polite">
+        <div class="card" style="margin-top:0">
+          <div class="quiz-top">
+            <button class="voltar" id="btn-voltar" type="button">← Voltar</button>
+            <span class="conta" id="conta">Pergunta 1 de 20</span>
+          </div>
+          <div class="barra" role="progressbar" aria-label="Progresso do teste" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" id="barra">
+            <i id="barra-fill"></i>
+          </div>
+          <h2 class="pergunta" id="pergunta"></h2>
+          <p class="dica">Marque a opção que mais parece com você e depois toque em <strong>Avançar</strong>.</p>
+          <div class="opcoes" id="opcoes"></div>
+          <button class="btn btn-avancar hidden" id="btn-avancar" type="button">Avançar →</button>
+        </div>
+      </section>
+
+      <!-- ===================== RESULTADO ===================== -->
+      <section id="tela-resultado" class="hidden">
+        <div class="card res-hero" style="margin-top:0">
+          <p class="res-ola" id="res-ola"></p>
+          <p class="res-nome" id="res-nome"></p>
+          <span class="res-apelido" id="res-apelido"></span>
+          <p class="res-desc" id="res-desc"></p>
+        </div>
+
+        <div class="card">
+          <h2>Seu resultado completo</h2>
+          <p class="sub">Olha como cada temperamento apareceu nas suas respostas:</p>
+          <div class="medidores" id="medidores"></div>
+          <p class="segundo" id="segundo"></p>
+        </div>
+
+        <div class="card">
+          <h2>Seus pontos fortes</h2>
+          <p class="sub">Coisas lindas que esse temperamento traz pra você:</p>
+          <ul class="lista" id="fortes"></ul>
+        </div>
+
+        <div class="card">
+          <h2>Quando pode ficar um pouco difícil</h2>
+          <p class="sub">Todo temperamento tem seu lado desafiador — e tudo bem, isso também faz parte de você.</p>
+          <p class="cuidado" id="cuidado"></p>
+        </div>
+
+        <div class="card">
+          <h2>O que te ajuda a se sentir segura e focada</h2>
+          <p class="sub">Ideias simples para usar na escola, em casa e no treino:</p>
+          <ul class="lista" id="ajudas"></ul>
+        </div>
+
+        <div class="card">
+          <p class="frase" id="frase"></p>
+        </div>
+
+        <div class="card">
+          <h2>Enviar seu resultado</h2>
+          <p class="sub">Toque no botão verde para mandar o resultado pelo WhatsApp, ou copie para colar onde quiser.</p>
+          <a class="btn btn-wa" id="btn-whats" href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+          <div class="btn-row dois">
+            <button class="btn btn-ghost" id="btn-copiar" type="button">Copiar resultado</button>
+            <button class="btn btn-ghost" id="btn-refazer" type="button">Refazer o teste</button>
+          </div>
+          <p class="copiado" id="copiado">Resultado copiado! Agora é só colar no WhatsApp.</p>
+        </div>
+
+        <div class="card">
+          <p class="obs">
+            <strong>Uma observação importante:</strong> este teste é uma ferramenta de
+            autoconhecimento para ajudar na mentoria — ele serve para você se conhecer
+            melhor e conversar sobre o que te ajuda. Ele <strong>não é um diagnóstico</strong>
+            e não define quem você é. Você é muito maior do que qualquer resultado!
+          </p>
+        </div>
+      </section>
+
+    </main>
+
+    <script>
+      var PERFIS = {
+        sang: {
+          nome: "Sanguíneo", apelido: "a animada", cor: "var(--sang)", corBg: "var(--sang-bg)",
+          desc: "Você tem uma <strong>energia que contagia</strong>! Gosta de pessoas, de conversa e de novidade. Seu coração é leve, você faz amizade fácil e, quando algo dá errado, costuma se recuperar rapidinho. Estar perto de você deixa o ambiente mais alegre.",
+          segundo: "esse lado animado e comunicativo também aparece bastante em você",
+          fortes: [
+            "Faz amizades com facilidade e gosta de estar com as pessoas",
+            "Traz alegria e animação para a turma, para a família e para o treino",
+            "Se recupera rápido quando algo não sai como o esperado",
+            "Tem ideias criativas e um jeitinho espontâneo de se expressar"
+          ],
+          cuidado: "Às vezes, a animação faz você <strong>se distrair ou falar antes de pensar</strong> — na aula, no treino ou numa conversa importante. Isso não é um defeito: é só um sinal para respirar fundo e voltar para o foco.",
+          ajudas: [
+            "Antes da prova ou da largada, respire fundo por 1 minutinho e pense só no primeiro passo",
+            "Tenha uma frase curtinha para lembrar da sua meta, tipo: “foco, eu consigo”",
+            "Combine um sinal com seu treinador ou com a família para te ajudar a voltar ao foco",
+            "Durma bem: quando você descansa, sua animação vira força, não distração"
+          ],
+          frase: "“Minha alegria é minha força. Eu respiro, foco e vou!”"
+        },
+        cole: {
+          nome: "Colérico", apelido: "a determinada", cor: "var(--cole)", corBg: "var(--cole-bg)",
+          desc: "Você <strong>sabe o que quer</strong> e vai atrás! É corajosa, gosta de desafio e não desiste fácil. Quando coloca uma meta na cabeça, faz de tudo para alcançar. Seu jeitinho decidido inspira quem está por perto.",
+          segundo: "esse lado determinado e corajoso também aparece bastante em você",
+          fortes: [
+            "Determinação: quando decide algo, vai até o fim",
+            "Coragem para tentar coisas novas e enfrentar desafios",
+            "Jeitinho de líder: organiza, decide e puxa o grupo para frente",
+            "Foco de verdade quando tem uma meta clara"
+          ],
+          cuidado: "Quando as coisas não saem como você queria, a <strong>frustração pode vir bem forte</strong> — e às vezes sai em forma de brabeza. Tudo bem sentir isso: a pausa e a respiração ajudam você a transformar essa força em aprendizado.",
+          ajudas: [
+            "Quando frustrar, pergunte: “o que eu aprendi? Qual é a próxima tentativa?”",
+            "Antes de responder brava, respire e conte até 10 bem devagar",
+            "Lembre que descansar também faz parte de ficar forte",
+            "Pedir ajuda não diminui você — as pessoas mais fortes também pedem"
+          ],
+          frase: "“Eu sou forte e determinada. Eu respiro, penso e sigo!”"
+        },
+        mela: {
+          nome: "Melancólico", apelido: "a sensível e caprichosa", cor: "var(--mela)", corBg: "var(--mela-bg)",
+          desc: "Você <strong>sente as coisas profundamente</strong> e percebe detalhes que quase ninguém vê. Capricha no que faz, é leal às amigas e pensa antes de agir. Seu coração sensível é um presente — para você e para quem convive com você.",
+          segundo: "esse lado sensível e caprichoso também aparece bastante em você",
+          fortes: [
+            "Sensibilidade: percebe como as pessoas estão se sentindo",
+            "Capricho e atenção aos detalhes em tudo que faz",
+            "Lealdade: é uma amiga de verdade, daquelas para guardar",
+            "Pensa bem antes de agir e aprende com cada experiência"
+          ],
+          cuidado: "Às vezes você <strong>se cobra demais ou fica repensando um erro</strong> por muito tempo, e isso pode deixar o coração pesado. Lembre sempre: você não precisa ser perfeita para ser incrível.",
+          ajudas: [
+            "Saber o passo a passo antes (da prova, do treino, da largada) te deixa mais segura",
+            "Se a cabeça encher de preocupações, anote tudo e resolva uma de cada vez",
+            "Erros fazem parte do aprendizado — eles não dizem quem você é",
+            "Tenha uma pessoa de confiança para conversar quando o coração apertar"
+          ],
+          frase: "“Eu sinto, penso e capricho. Um passo de cada vez, eu consigo!”"
+        },
+        fleu: {
+          nome: "Fleumático", apelido: "a calma", cor: "var(--fleu)", corBg: "var(--fleu-bg)",
+          desc: "Você traz <strong>paz por onde passa</strong>. É tranquila, paciente e observa tudo com calma antes de agir. Não se desespera fácil e tem uma constância linda: no seu ritmo, você chega lá.",
+          segundo: "esse lado calmo e paciente também aparece bastante em você",
+          fortes: [
+            "Calma mesmo quando todo mundo está agitado ou nervoso",
+            "Paciência para esperar, aprender e tentar de novo",
+            "Escuta bem as pessoas e ajuda a manter a paz no grupo",
+            "Constância: não desiste, só vai no seu ritmo"
+          ],
+          cuidado: "Às vezes você <strong>guarda o que sente</strong> ou demora para mostrar o que quer, e as pessoas podem não perceber. Lembre: a sua voz também importa, e dizer o que você precisa é um ato de coragem.",
+          ajudas: [
+            "Diga o que você precisa com calma — sua opinião tem valor",
+            "Uma rotina tranquila antes do treino ou da prova te deixa segura",
+            "Metas pequenininhas ajudam a dar o primeiro passo sem pressão",
+            "Ambientes calmos, sem gritos e sem pressa, fazem você render o seu melhor"
+          ],
+          frase: "“Minha calma é minha força. No meu ritmo, eu chego lá!”"
+        }
+      };
+
+      var PERGUNTAS = [
+        { q: "Quando você chega a um lugar novo, como costuma ser?", op: [
+          ["sang","Já procuro alguém para conversar e fazer amizade"],
+          ["mela","Fico mais quietinha no começo, observando tudo"],
+          ["cole","Já quero saber o que vai acontecer e participar"],
+          ["fleu","Fico tranquila e vou entrando no meu ritmo"] ] },
+        { q: "No recreio, com as amigas, você geralmente…", op: [
+          ["cole","Gosta de organizar a brincadeira e decidir o jogo"],
+          ["sang","Conversa, ri e chama todo mundo para perto"],
+          ["fleu","Acompanha o grupo de boa, sem pressa"],
+          ["mela","Prefere ficar com uma ou duas amigas mais próximas"] ] },
+        { q: "Se algo dá errado no treino, o que acontece primeiro?", op: [
+          ["mela","Fico pensando no erro, querendo entender cada detalhe"],
+          ["cole","Fico frustrada, mas já quero tentar de novo para acertar"],
+          ["sang","Tento rir da situação e logo me animo outra vez"],
+          ["fleu","Respiro, fico calma e tento de novo sem me desesperar"] ] },
+        { q: "Antes de uma prova ou de uma largada, você se sente…", op: [
+          ["fleu","Calma por fora, mesmo com um friozinho na barriga"],
+          ["sang","Animada, com vontade de conversar para aliviar"],
+          ["mela","Preocupada, repassando tudo na cabeça várias vezes"],
+          ["cole","Concentrada e querendo dar o meu melhor"] ] },
+        { q: "Quando alguém te corrige ou te dá uma dica, você…", op: [
+          ["sang","Escuta, mas às vezes se distrai ou esquece rapidinho"],
+          ["fleu","Escuta com calma e tenta aplicar no seu tempo"],
+          ["cole","Quer mostrar logo que consegue fazer melhor"],
+          ["mela","Leva bem a sério e fica pensando nisso depois"] ] },
+        { q: "Num trabalho em grupo na escola, você é mais de…", op: [
+          ["mela","Caprichar nos detalhes para ficar tudo bem feito"],
+          ["sang","Ter ideias, falar bastante e animar o grupo"],
+          ["fleu","Ajudar todo mundo a se entender e manter a paz"],
+          ["cole","Organizar quem faz o quê e cuidar do prazo"] ] },
+        { q: "Quando você perde um jogo ou não vai tão bem quanto queria…", op: [
+          ["cole","Fico bem frustrada, porque eu queria muito conseguir"],
+          ["fleu","Aceito, fico de boa e penso na próxima"],
+          ["sang","Logo me distraio com outra coisa e o clima melhora"],
+          ["mela","Fico triste e repenso o que poderia ter feito diferente"] ] },
+        { q: "Seu fim de semana perfeito tem…", op: [
+          ["sang","Amigas, passeio, risada e muita conversa"],
+          ["fleu","Descanso, filme e um tempo tranquilo em casa"],
+          ["cole","Desafio, esporte e alguma coisa emocionante para fazer"],
+          ["mela","Um tempo para desenhar, ler ou ouvir música no meu cantinho"] ] },
+        { q: "Se uma amiga está triste, você costuma…", op: [
+          ["fleu","Ficar pertinho, com calma, só fazendo companhia"],
+          ["mela","Perceber rapidinho e se preocupar de verdade com ela"],
+          ["sang","Tentar animar ela com conversa e brincadeira"],
+          ["cole","Pensar numa solução e ajudar ela a resolver"] ] },
+        { q: "Quando aparece uma regra com a qual você não concorda…", op: [
+          ["cole","Questiono e defendo o que eu penso"],
+          ["mela","Fico incomodada por dentro e penso muito nisso"],
+          ["fleu","Aceito para não criar confusão, mesmo não gostando"],
+          ["sang","Falo o que penso na hora, do meu jeitinho espontâneo"] ] },
+        { q: "Aprender uma coisa nova e difícil é…", op: [
+          ["mela","Algo que eu quero fazer bem certinho, passo a passo"],
+          ["fleu","Algo que eu aprendo devagar, sem pressa e sem estresse"],
+          ["sang","Divertido, principalmente se for junto com outras pessoas"],
+          ["cole","Um desafio que me dá vontade de vencer"] ] },
+        { q: "Quando você fica irritada ou frustrada…", op: [
+          ["sang","Falo na hora, coloco para fora e logo passa"],
+          ["cole","Fico intensa e quero resolver aquilo na hora"],
+          ["mela","Guardo um pouco e fico remoendo por dentro"],
+          ["fleu","Fico quieta e espero a irritação passar"] ] },
+        { q: "Numa festa ou lugar com muita gente, você…", op: [
+          ["fleu","Fica de boa, conversando com poucas pessoas"],
+          ["cole","Gosta de estar no meio da ação e participar de tudo"],
+          ["sang","Se sente em casa: conversa com todo mundo"],
+          ["mela","Às vezes se sente tímida ou cansada com tanta gente"] ] },
+        { q: "Sua mochila, seu quarto ou seu material costuma ser…", op: [
+          ["cole","Prático: sei onde está o que eu preciso para agir rápido"],
+          ["mela","Bem organizado e caprichado, cada coisa no seu lugar"],
+          ["sang","Um pouco bagunçado, porque eu me distraio fácil"],
+          ["fleu","Simples e tranquilo, sem muita preocupação com perfeição"] ] },
+        { q: "Esperar a sua vez — na fila, no jogo, na largada — é…", op: [
+          ["sang","Difícil, porque fico animada e quero falar e me mexer"],
+          ["mela","Um tempo para pensar e me preparar por dentro"],
+          ["fleu","Tranquilo, eu espero sem me estressar"],
+          ["cole","Difícil, porque quero que chegue logo a minha hora de fazer"] ] },
+        { q: "Quando você recebe um elogio…", op: [
+          ["mela","Fico feliz, mas também um pouco envergonhada"],
+          ["sang","Adoro! Fico toda animada e conto para todo mundo"],
+          ["fleu","Fico contente por dentro, do meu jeito quietinho"],
+          ["cole","Fico orgulhosa e com vontade de fazer ainda melhor"] ] },
+        { q: "Se os planos mudam de repente…", op: [
+          ["cole","Me adapto rápido e já penso no novo plano"],
+          ["fleu","Tudo bem, vou junto sem reclamar muito"],
+          ["mela","Fico insegura, porque já tinha me preparado para o outro plano"],
+          ["sang","Acho divertido, adoro uma novidade"] ] },
+        { q: "Falar na frente da turma é…", op: [
+          ["sang","Legal, eu gosto de atenção e de me expressar"],
+          ["fleu","Ok: se eu estiver preparada, falo com calma"],
+          ["cole","Uma chance de mostrar o que eu sei"],
+          ["mela","Dá vergonha e medo de errar na frente dos outros"] ] },
+        { q: "Depois de um dia cansativo, você recarrega as energias…", op: [
+          ["fleu","Descansando quietinha, sem muita agitação"],
+          ["sang","Conversando e rindo com quem eu gosto"],
+          ["mela","Ficando um tempo sozinha, pensando ou fazendo algo que eu amo"],
+          ["cole","Fazendo esporte ou alguma atividade para gastar a energia"] ] },
+        { q: "O que mais te ajuda a se sentir segura e focada?", op: [
+          ["mela","Saber exatamente o que vai acontecer, passo a passo"],
+          ["cole","Ter uma meta clara e saber o que eu quero conquistar"],
+          ["fleu","Um ambiente calmo, sem gritos e sem pressa"],
+          ["sang","Estar perto de pessoas que me animam e acreditam em mim"] ] }
+      ];
+
+      var respostas = new Array(PERGUNTAS.length).fill(null);
+      var atual = 0;
+      var textoResultado = "";
+
+      function $(id){ return document.getElementById(id); }
+      function mostrar(id){
+        ["tela-inicio","tela-quiz","tela-resultado"].forEach(function(t){
+          $(t).classList.toggle("hidden", t !== id);
+        });
+        window.scrollTo(0,0);
+      }
+
+      // Idade liberada para qualquer pessoa (criança, adolescente ou adulto).
+      // Aceita também quem digita "11 anos": aproveita só o número.
+      function idadeNumero(){
+        var achou = $("idade").value.match(/\d+/);
+        return achou ? parseInt(achou[0], 10) : NaN;
+      }
+
+      function idadeValida(){
+        var idade = idadeNumero();
+        return idade >= 1 && idade <= 150;
+      }
+
+      function mensagemErro(nomeOk, idadeOk){
+        var idadeTexto = $("idade").value.trim();
+        var idade = idadeNumero();
+        var problemaIdade = "";
+        if (!idadeOk) {
+          if (idadeTexto.length === 0) {
+            problemaIdade = "falta sua idade — digite só o número, por exemplo: 11";
+          } else if (idade >= 1900 && idade <= 2100) {
+            problemaIdade = "isso parece o ano em que você nasceu — digite só sua idade, por exemplo: 35";
+          } else {
+            problemaIdade = "confira sua idade — digite só o número, por exemplo: 35";
+          }
+        }
+        if (!nomeOk && !idadeOk) {
+          return "Falta preencher seu nome e " + problemaIdade + ".";
+        }
+        if (!nomeOk) return "Falta preencher seu nome.";
+        return problemaIdade.charAt(0).toUpperCase() + problemaIdade.slice(1) + ".";
+      }
+
+      function comecarTeste(){
+        var nomeOk = $("nome").value.trim().length > 0;
+        var idadeOk = idadeValida();
+        var ok = nomeOk && idadeOk;
+        $("nome").classList.toggle("erro", !nomeOk);
+        $("idade").classList.toggle("erro", !idadeOk);
+        $("nome").setAttribute("aria-invalid", nomeOk ? "false" : "true");
+        $("idade").setAttribute("aria-invalid", idadeOk ? "false" : "true");
+        var aviso = $("aviso");
+        aviso.textContent = ok ? "" : mensagemErro(nomeOk, idadeOk);
+        aviso.classList.toggle("on", !ok);
+        if (!ok) {
+          (nomeOk ? $("idade") : $("nome")).focus();
+          return;
+        }
+        if (document.activeElement) document.activeElement.blur();
+        atual = 0;
+        mostrar("tela-quiz");
+        renderPergunta();
+      }
+
+      // Botão "Começar" e Enter/Concluir no campo da idade avançam o teste.
+      $("form-inicio").addEventListener("submit", function(e){
+        e.preventDefault();
+        comecarTeste();
+      });
+
+      // Enter no nome leva para a idade (ou já começa, se estiver tudo preenchido).
+      $("nome").addEventListener("keydown", function(e){
+        if (e.key !== "Enter") return;
+        if ($("nome").value.trim().length > 0 && !idadeValida()) {
+          e.preventDefault();
+          $("idade").focus();
+        }
+      });
+
+      ["nome", "idade"].forEach(function(id){
+        $(id).addEventListener("input", function(){
+          $(id).classList.remove("erro");
+          $(id).removeAttribute("aria-invalid");
+          $("aviso").classList.remove("on");
+        });
+      });
+
+      // O botão Avançar só aparece depois que uma opção é selecionada.
+      // Na última pergunta ele vira "Ver meu resultado".
+      function atualizarBotaoAvancar(){
+        var btn = $("btn-avancar");
+        btn.textContent = atual === PERGUNTAS.length - 1 ? "Ver meu resultado →" : "Avançar →";
+        btn.classList.toggle("hidden", respostas[atual] === null);
+      }
+
+      function renderPergunta(){
+        var p = PERGUNTAS[atual];
+        $("conta").textContent = "Pergunta " + (atual + 1) + " de " + PERGUNTAS.length;
+        $("pergunta").textContent = p.q;
+        var feitas = respostas.filter(function(r){ return r !== null; }).length;
+        $("barra-fill").style.width = (feitas / PERGUNTAS.length * 100) + "%";
+        $("barra").setAttribute("aria-valuenow", feitas);
+        $("btn-voltar").disabled = atual === 0;
+        atualizarBotaoAvancar();
+
+        var letras = ["A","B","C","D"];
+        var box = $("opcoes");
+        box.innerHTML = "";
+        p.op.forEach(function(op, i){
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "opcao" + (respostas[atual] === op[0] ? " sel" : "");
+          b.setAttribute("aria-pressed", respostas[atual] === op[0] ? "true" : "false");
+          b.innerHTML = '<span class="letra">' + letras[i] + '</span><span></span><span class="check" aria-hidden="true">✓</span>';
+          b.children[1].textContent = op[1];
+          b.addEventListener("click", function(){
+            // Selecionar só marca a opção (dá para trocar antes de avançar);
+            // quem leva para a próxima pergunta é o botão Avançar.
+            respostas[atual] = op[0];
+            Array.prototype.forEach.call(box.children, function(c){
+              c.classList.remove("sel");
+              c.setAttribute("aria-pressed","false");
+            });
+            b.classList.add("sel");
+            b.setAttribute("aria-pressed","true");
+            var feitas2 = respostas.filter(function(r){ return r !== null; }).length;
+            $("barra-fill").style.width = (feitas2 / PERGUNTAS.length * 100) + "%";
+            $("barra").setAttribute("aria-valuenow", feitas2);
+            atualizarBotaoAvancar();
+            $("btn-avancar").scrollIntoView({ block: "nearest", behavior: "smooth" });
+          });
+          box.appendChild(b);
+        });
+      }
+
+      $("btn-voltar").addEventListener("click", function(){
+        if (atual > 0) { atual--; renderPergunta(); }
+      });
+
+      $("btn-avancar").addEventListener("click", function(){
+        if (respostas[atual] === null) return;
+        if (atual < PERGUNTAS.length - 1) { atual++; renderPergunta(); }
+        else { mostrarResultado(); }
+      });
+
+      function mostrarResultado(){
+        var pontos = { sang:0, cole:0, mela:0, fleu:0 };
+        respostas.forEach(function(r){ if (r) pontos[r]++; });
+        var ordem = Object.keys(pontos).sort(function(a,b){ return pontos[b] - pontos[a]; });
+        var principal = ordem[0], segundo = ordem[1];
+        var perfil = PERFIS[principal], perfil2 = PERFIS[segundo];
+        var nome = $("nome").value.trim();
+        var idade = idadeNumero();
+        var primeiroNome = nome.split(/\s+/)[0];
+
+        function pct(k){ return Math.round(pontos[k] / PERGUNTAS.length * 100); }
+
+        $("res-ola").textContent = "Oi, " + primeiroNome + "! Seu temperamento principal é:";
+        $("res-nome").textContent = perfil.nome;
+        var apelido = $("res-apelido");
+        apelido.textContent = perfil.apelido + " · " + pct(principal) + "%";
+        apelido.style.background = perfil.corBg;
+        apelido.style.color = perfil.cor;
+        $("res-desc").innerHTML = perfil.desc;
+
+        var med = $("medidores");
+        med.innerHTML = "";
+        ordem.forEach(function(k){
+          var p = PERFIS[k];
+          var div = document.createElement("div");
+          div.className = "medidor";
+          div.innerHTML =
+            '<div class="rotulo"><span></span><span>' + pct(k) + '%</span></div>' +
+            '<div class="trilho"><i></i></div>';
+          div.querySelector(".rotulo span").innerHTML =
+            p.nome + ' <small>· ' + p.apelido + '</small>';
+          var fill = div.querySelector(".trilho i");
+          fill.style.background = p.cor;
+          med.appendChild(div);
+          requestAnimationFrame(function(){
+            requestAnimationFrame(function(){ fill.style.width = pct(k) + "%"; });
+          });
+        });
+
+        if (pct(segundo) >= 15) {
+          $("segundo").innerHTML =
+            "E tem mais: o <strong>" + perfil2.nome.toLowerCase() + "</strong> (" + pct(segundo) +
+            "%) também mora em você — " + perfil2.segundo + ". É essa misturinha que faz você ser única!";
+        } else {
+          $("segundo").innerHTML =
+            "Dessa vez, o <strong>" + perfil.nome.toLowerCase() + "</strong> apareceu bem forte e os outros " +
+            "temperamentos apareceram só um pouquinho — e tudo bem! Conforme você cresce, essa misturinha " +
+            "pode mudar, e é isso que faz você ser única.";
+        }
+
+        function preencherLista(id, itens, cor, corBg, simbolo){
+          var ul = $(id);
+          ul.innerHTML = "";
+          itens.forEach(function(item){
+            var li = document.createElement("li");
+            li.innerHTML = '<i aria-hidden="true">' + simbolo + '</i><span></span>';
+            var icone = li.querySelector("i");
+            icone.style.background = corBg;
+            icone.style.color = cor;
+            li.querySelector("span").textContent = item;
+            ul.appendChild(li);
+          });
+        }
+        preencherLista("fortes", perfil.fortes, perfil.cor, perfil.corBg, "★");
+        preencherLista("ajudas", perfil.ajudas, perfil.cor, perfil.corBg, "✓");
+        $("cuidado").innerHTML = perfil.cuidado;
+        $("frase").textContent = perfil.frase;
+        $("copiado").classList.remove("on");
+
+        var linhas = [
+          "*Teste dos 4 Temperamentos*",
+          "",
+          "Nome: " + nome + " (" + idade + " anos)",
+          "Temperamento principal: *" + perfil.nome + "* — " + perfil.apelido + " (" + pct(principal) + "%)",
+          (pct(segundo) >= 15 ? "Também aparece bastante: " : "Segundo que mais aparece: ") + perfil2.nome + " — " + perfil2.apelido + " (" + pct(segundo) + "%)",
+          "",
+          "Resultado completo:",
+          "• Sanguíneo (a animada): " + pct("sang") + "%",
+          "• Colérico (a determinada): " + pct("cole") + "%",
+          "• Melancólico (a sensível e caprichosa): " + pct("mela") + "%",
+          "• Fleumático (a calma): " + pct("fleu") + "%",
+          "",
+          "Meus pontos fortes:",
+          perfil.fortes.map(function(f){ return "• " + f; }).join("\n"),
+          "",
+          "O que me ajuda a ficar segura e focada:",
+          perfil.ajudas.map(function(a){ return "• " + a; }).join("\n"),
+          "",
+          "Frase para lembrar: " + perfil.frase
+        ];
+        textoResultado = linhas.join("\n");
+        $("btn-whats").href = "https://wa.me/?text=" + encodeURIComponent(textoResultado);
+
+        mostrar("tela-resultado");
+      }
+
+      $("btn-copiar").addEventListener("click", function(){
+        function feito(){ $("copiado").classList.add("on"); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(textoResultado).then(feito).catch(function(){ fallback(); });
+        } else { fallback(); }
+        function fallback(){
+          var ta = document.createElement("textarea");
+          ta.value = textoResultado;
+          ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); feito(); } catch(e) {}
+          document.body.removeChild(ta);
+        }
+      });
+
+      $("btn-refazer").addEventListener("click", function(){
+        respostas = new Array(PERGUNTAS.length).fill(null);
+        atual = 0;
+        mostrar("tela-inicio");
+      });
+    </script>
+  </body>
+</html>
